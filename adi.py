@@ -52,8 +52,6 @@ def thomas(a, b, c, d):
 
     return x
 
-
-
 # Peaceman–Rachford solver
 def solve_PR(N):
 
@@ -271,28 +269,17 @@ for i, N in enumerate(Ns):
             f"{err:<20.6e}"
             f"{p:.4f}")
 
-
 # In[ ]:
 
-
-
-
-
 # In[71]:
-
-
 import numpy as np
 import matplotlib.pyplot as plt
-
-# ======================================================
 # Exact solution
-# ======================================================
 def u_exact(t, x, y):
     return np.exp(-2*t) * np.sin(x) * np.cos(y)
 
-# ======================================================
 # Thomas algorithm (tridiagonal solver)
-# ======================================================
+
 def thomas(a, b, c, d):
     n = len(d)
 
@@ -319,10 +306,7 @@ def thomas(a, b, c, d):
 
     return x
 
-
-# ======================================================
 # Peaceman–Rachford solver
-# ======================================================
 def solve_PR(N):
 
     Nx = Ny = N
@@ -355,17 +339,13 @@ def solve_PR(N):
     by = (1 + 2 * muy) * np.ones(Ny - 1)
     cy = -muy * np.ones(Ny - 2)
 
-    # ==================================================
     # Time stepping
-    # ==================================================
     for n in range(Nt):
 
         t_half = (n + 0.5) * dt
         t_new = (n + 1) * dt
 
-        # ----------------------------------------------
         # Step 1: x-implicit
-        # ----------------------------------------------
         U_half = U.copy()
 
         for j in range(1, Ny):
@@ -407,9 +387,8 @@ def solve_PR(N):
                 t_half, x[-1], y[j]
             )
 
-        # ----------------------------------------------
         # Step 2: y-implicit
-        # ----------------------------------------------
+    
         U_new = U_half.copy()
 
         for i in range(1, Nx):
@@ -453,9 +432,8 @@ def solve_PR(N):
 
         U = U_new
 
-    # ==================================================
     # Error
-    # ==================================================
+    
     U_exact = u_exact(
         T, x[:, None], y[None, :]
     )
@@ -465,9 +443,7 @@ def solve_PR(N):
     return hx, error
 
 
-# ======================================================
 # Experimental error analysis
-# ======================================================
 Ns = [10, 20, 40, 80]
 
 results = []
@@ -486,9 +462,9 @@ for i in range(1, len(results)):
     )
     orders.append(p)
 
-# ======================================================
+
 # Print table
-# ======================================================
+
 #print("\nExperimental Error Analysis")
 #print("-" * 60)
 #print(f"{'N':<10}{'h':<15}{'Error':<20}{'Order'}")
@@ -514,9 +490,9 @@ for i, N in enumerate(Ns):
             f"{p:.4f}"
         )
 
-# ======================================================
+
 # Log-log convergence plot
-# ======================================================
+
 hs = [r[0] for r in results]
 errs = [r[1] for r in results]
 
